@@ -17,7 +17,7 @@ library(tweedie)
 
 source("functions/runTandFtests.R")
 source("functions/perm_fxn.R")
-source("functions/runGLMM.R")
+source("functions/runGLM.R")
 source("functions/TripletAnalysis.R")
 source("functions/triplet_stats.R")
 source("functions/MvGLMglmm.R")
@@ -187,7 +187,7 @@ res_permute %>%
 
 ## Univariate GLM -----------------------------------------------------------------------------------------------------
 
-res_g <- map(trip_sets_adj, ~ suppressMessages(runGLMM(.x, "biomass_total")), .progress = TRUE)
+res_g <- map(trip_sets_adj, ~ suppressMessages(runGLM(.x, "biomass_total")), .progress = TRUE)
 res_g <- list_rbind(res_g, names_to = "set")
 
 res_g %>% 
