@@ -9,7 +9,6 @@ library(tweedie)
 library(future) #for parallel of gllvm and glmm
 library(furrr)  #as above
 library(progressr) #for custom progress bars
-library(R.utils)   #for withTimeout() in MvGLMgllvm(); not part of base R
 
 
 source("functions/runTandFtests.R")

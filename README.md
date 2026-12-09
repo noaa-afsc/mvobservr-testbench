@@ -17,6 +17,15 @@ Despite its development, the relative performance of the method has not been tes
 The work aims to iterate the work of Duerte and Cadrin [(2004)](https://doi.org/10.1016/j.fishres.2024.107000) to include MOE in its evalution of the relative performance of methods used to measure observer effects in fisheries.
 
 The repo [mvobservr](https://github.com/noaa-afsc/mvglm-obs#) associated with conducting MOE will be used to source the most up to date code for this project.
+
+# Installing required packages
+
+Install the following R packages before running the scripts. Note that `R.utils` is not part of base R and is not installed as a dependency of the other packages. It is used by `functions/MvGLMgllvm.R` (via `R.utils::withTimeout()`), which is sourced by `false_positive_test.R`, `final_comparisons_simulations.R` and `six_panel_plot.R`. If it is missing, every gllvm result silently comes back as `NA`.
+
+```r
+install.packages(c("tidyverse", "mgcv", "glmmTMB", "gllvm", "lme4", "tweedie", "future", "furrr", "progressr", "vegan", "R.utils", "broom", "flextable", "officer", "ggbreak"))
+pak::pak("noaa-afsc/mvobservr")
+```
  
 # Disclaimer
 
