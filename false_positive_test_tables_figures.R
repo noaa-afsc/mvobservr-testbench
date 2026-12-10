@@ -14,7 +14,7 @@ file_names <- list.files(path = local_dir, pattern = "^alltests_falsepos_set_")
 # Initialize our empty master dataframe
 res_comb_tbl <- tibble()
 
-# 4. Loop over the EXACT file names we just pulled from the cloud
+# 4. Loop over the EXACT file names we just pulled
 for(current_name in file_names) {
   # Reconstruct the path  
   current_file <- file.path(local_dir, current_name)
