@@ -1,6 +1,6 @@
 ## using mgcv ----
 # https://library.virginia.edu/data/articles/getting-started-tweedie-models-0
-runGLMM <- function(dat, metric) { 
+runGLM <- function(dat, metric) { 
   
     dat[,"met"] <- dat[,metric] 
     dat$metz <- dat$met
