@@ -38,8 +38,8 @@ All scripts are run from the project root (open `mvobservr-testbench.Rproj`, or 
 | [false_positive_test.R](false_positive_test.R) | Simulates trip-sets with no bias (false positive test, BP = 0.5), runs all tests including the latent-variable variants, records run times, and saves `output_data/alltests_falsepos_set_{set}.Rdata`. | Input to Figure 2 and Table 1 |
 | [false_positive_test_tables_figures.R](false_positive_test_tables_figures.R) | Loads every `alltests_falsepos_set_*` file, calculates false positive rates (exact binomial tests and a bootstrap), and builds the false positive figure and the run time table. | Figure 2 (`figures/false_positive_plot.png`) and Table 1 (`figures/Runtime_Table.docx`). `figures/ci_plot.png` is also created but is not used in the manuscript. |
 | [six_panel_plot.R](six_panel_plot.R) | Sensitivity analysis. Varies six simulation parameters one at a time, tests PERMANOVA and the three MvGLMs, and plots the power for each. See "Figure 3" below for the file name and how to run it. | Figure 3 (`figures/power_analysis_plot.png`) |
-| [permutation_investigation.R](permutation_investigation.R) | Fits the mvobservr model to simulated trip-sets using 15 to 5,000 permutations to show how the p-value stabilizes as the number of permutations increases. Self-contained. | Figure S1 |
-| [tweedie_glm_for_real_data.Rmd](tweedie_glm_for_real_data.Rmd) | Fits Tweedie GLMs to total trip biomass from real fisheries data to estimate the power (p), dispersion (phi), and mean (mu) parameters used to choose the simulation values. **Cannot be run by reviewers; see "Confidential data" below.** | Figure S2 |
+| [permutation_investigation.R](permutation_investigation.R) | Fits the mvobservr model to simulated trip-sets using 15 to 5,000 permutations to show how the p-value stabilizes as the number of permutations increases. Self-contained. | Figure S2 |
+| [tweedie_glm_for_real_data.Rmd](tweedie_glm_for_real_data.Rmd) | Fits Tweedie GLMs to total trip biomass from real fisheries data to estimate the power (p), dispersion (phi), and mean (mu) parameters used to choose the simulation values. **Cannot be run by reviewers; see "Confidential data" below.** | Figure S1 |
 | `functions/` | Helper functions sourced by the scripts above (details below). | |
 | `output_data/` | Receives all `.Rdata` outputs of the scripts. | |
 | `figures/` | Receives all figures and tables. | |
@@ -56,8 +56,8 @@ flowchart LR
   D[false_positive_test.R] --> E[(output_data: alltests_falsepos_set_*)] --> G[false_positive_test_tables_figures.R] --> F2[Figure 2 and Table 1]
   H[six_panel_plot.R] --> I[(output_data: param_plot_set*)] --> H
   H --> F3[Figure 3]
-  J[permutation_investigation.R] --> F4[Figure S1]
-  K[tweedie_glm_for_real_data.Rmd] --> F5[Figure S2]
+  J[permutation_investigation.R] --> F4[Figure S2]
+  K[tweedie_glm_for_real_data.Rmd] --> F5[Figure S1]
 ```
 
 All of the simulation and test scripts use the functions in `functions/`, and all of them need the `mvobservr` package.
@@ -86,13 +86,13 @@ Run the whole script from top to bottom. The first part simulates one batch (`se
 
 Once at least one full run has been completed, the saved files make a "quick load" possible. You can redraw the figure without simulating again by running the packages and settings at the top of the script (down to the definition of `params_to_test`), skipping to "Quick load and figure generation", and running from there to the end. A new user will not have these files until the full script has been run once.
 
-## Figure S1: number of permutations
+## Figure S2: number of permutations
 
 Run `permutation_investigation.R`. It runs the mvobservr model 900 times (100 trip-sets at each of nine numbers of permutations), saves the results to `output_data/SUPPL_pvals_by_perm.Rdat`, and draws the figure (`suppl_fig_pval`).
 
-## Confidential data: Figure S2 cannot be reproduced by reviewers
+## Confidential data: Figure S1 cannot be reproduced by reviewers
 
-`tweedie_glm_for_real_data.Rmd` makes Figure S2. It reads the data from a `source_data/` folder, which is not part of this repository: observer program trip data from Alaska (`1_mvglm_obs_data_segmented.Rdata`) and Northeast landings data (`cams_land_202407_202506.xlsx`). These data are confidential, so we have not provided them. The master copy is stored on Google Drive, and the notebook was run on a local copy of it. Consequently, this notebook will stop with a file-not-found error for a reviewer. It is included so that the method (fitting a Tweedie GLM to total trip biomass for each fishery stratum and extracting p, phi, and mu) can be inspected. The values it produced are the basis for the baseline simulation parameters (p = 1.6, phi = 3). None of the other scripts need these data.
+`tweedie_glm_for_real_data.Rmd` makes Figure S1. It reads the data from a `source_data/` folder, which is not part of this repository: observer program trip data from Alaska (`1_mvglm_obs_data_segmented.Rdata`) and Northeast landings data (`cams_land_202407_202506.xlsx`). These data are confidential, so we have not provided them. The master copy is stored on Google Drive, and the notebook was run on a local copy of it. Consequently, this notebook will stop with a file-not-found error for a reviewer. It is included so that the method (fitting a Tweedie GLM to total trip biomass for each fishery stratum and extracting p, phi, and mu) can be inspected. The values it produced are the basis for the baseline simulation parameters (p = 1.6, phi = 3). None of the other scripts need these data.
  
 # Disclaimer
 
