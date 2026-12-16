@@ -24,6 +24,7 @@ Install the following R packages before running the scripts. Note that `R.utils`
 
 ```r
 install.packages(c("tidyverse", "mgcv", "glmmTMB", "gllvm", "lme4", "tweedie", "future", "furrr", "progressr", "vegan", "R.utils", "broom", "flextable", "officer", "ggbreak", "readxl"))
+install.packages("pak")
 pak::pak("noaa-afsc/mvobservr")
 ```
 
