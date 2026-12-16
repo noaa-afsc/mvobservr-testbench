@@ -58,7 +58,7 @@ mu_scalar <- 100
 
 # Generate Trip Populations ============================================================================================
 
-set_number <- 3 # Set this
+set_number <- 1 # Set this (manuscript used 1 to 6, one run of the script for each)
 
 # Generate Trip Populations ============================================================================================
 seed_max <- set_number*3

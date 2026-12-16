@@ -11,7 +11,7 @@ library(mvobservr) # devtools::install_github("noaa-afsc/mvobservr")
 
 
 # for reproducibility
-set_number <- 90 # Set this
+set_number <- 1 # Set this (manuscript used 1, 2, 3, and 4, one full run of the script for each)
 
 output_name <- paste0("output_data/param_plot_set", set_number, ".Rdata")
 

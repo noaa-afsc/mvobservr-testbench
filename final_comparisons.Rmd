@@ -15,37 +15,38 @@ library(tidyverse)
 
 ##combine datasets
 ```{r}
+# Define the local directory and list every simulation output file that is present (any subset of bias levels and sets is allowed)
+local_dir <- "output_data"
+file_names <- list.files(path = local_dir, pattern = "^alltests_2spp_oe")
 
+# Initialize an empty master tibble
+res_oe <- tibble()
 
-#bias 25
-load("output_data/alltests_2spp_oe25_cov25_set1.Rdata")
-r1 <- res_comb
-load("output_data/alltests_2spp_oe25_cov25_set2.Rdata")
-r2 <- res_comb %>% mutate(set = set + max(r1$set))
-res_comb <- bind_rows(r1, r2)
-rm(r1, r2); gc() #remove temp objects and clean up
-res_oe <- res_comb %>% mutate(effsize = 25)
+# Loop over the files found in the folder
+for(current_name in file_names) {
+  # Reconstruct the path
+  current_file <- file.path(local_dir, current_name)
+  cat("Loading and processing:", current_file, "\n")
+  tryCatch({
+    load(current_file)
+    # Pull the bias level (e.g., 25) out of the file name
+    current_effsize <- as.numeric(str_extract(current_name, "(?<=_oe)[0-9]+"))
+    if(nrow(res_oe) == 0) {
+      # For the very first file, assign it and add tracking columns
+      res_oe <- res_comb |> mutate(effsize = current_effsize, source_file = current_name)
+    } else {
+      # For all subsequent files, offset the set ID, add tracking columns, and bind
+      res_comb <- res_comb |> mutate(set = set + max(res_oe$set), effsize = current_effsize, source_file = current_name)
+      res_oe <- bind_rows(res_oe, res_comb)
+    }
+    # Clean up the single batch
+    rm(res_comb)
+  }, error = function(e) {
+    message("--> Skipped ", current_file, " (Error: ", e$message, ")")
+  })
+}
 
-#bias 10
-load("output_data/alltests_2spp_oe10_cov25_set1.Rdata")
-r1 <- res_comb
-load("output_data/alltests_2spp_oe10_cov25_set2.Rdata")
-r2 <- res_comb %>% mutate(set = set + max(r1$set))
-res_comb <- bind_rows(r1, r2)
-rm(r1, r2); gc() #remove temp objects and clean up
-res_oe <- res_oe %>%
-  bind_rows(res_comb %>% mutate(effsize = 10))
-
-#bias 40
-load("output_data/alltests_2spp_oe40_cov25_set1.Rdata")
-r1 <- res_comb
-load("output_data/alltests_2spp_oe40_cov25_set2.Rdata")
-r2 <- res_comb %>% mutate(set = set + max(r1$set))
-res_comb <- bind_rows(r1, r2)
-rm(r1, r2); gc() #remove temp objects and clean up
-res_oe <- res_oe %>%
-  bind_rows(res_comb %>% mutate(effsize = 40))
-
+# Check the number of trip-sets per bias level and BP level (200 per cell when both sets are present for every bias level)
 table(res_oe$effsize, res_oe$bp_level)
 ```
 ##Summarize delta between planned and acutal BPlevel

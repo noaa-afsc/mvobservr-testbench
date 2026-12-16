@@ -34,10 +34,11 @@ source("functions/MvGLMgllvm.R")
 #' Currently building 6 different trip populations to run on separate google cloud workstations. `set` determines which
 #' random seed will be used and `bias` specifies the magnitude of the observer effect
 
-# Set number (results in a separate seed)
-set_number <- 1  # 1 or 2
-# Set bias levels for species (change on observed trips; 0 = no bias, -0.25 = 25% reduction)
-bias <- c(0, -0.10) #-0.25, -0.10, -0.40
+# Each run of this script simulates ONE set at ONE bias level; Figure 1 combines 6 runs (2 sets x 3 bias levels), each run separately on a Google Cloud Workstation
+# Set number selects the random seed (1 = seed 123, 2 = seed 456); each set gives 100 trip-sets per BP level, so sets 1 and 2 together give the 200 per level in Figure 1
+set_number <- 1
+# Bias applied to observed trips as c(species 1, species 2); species 1 is never biased; set species 2 to -0.10, -0.25, or -0.40 (a 10%, 25%, or 40% reduction) for each run
+bias <- c(0, -0.10)
 # Set target coverage rate
 trip_coverage <- 0.25
 
