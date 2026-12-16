@@ -20,11 +20,10 @@ The repo [mvobservr](https://github.com/noaa-afsc/mvglm-obs#) associated with co
 
 # Installing required packages
 
-Install the following R packages before running the scripts. Note that `R.utils` is not part of base R and is not installed as a dependency of the other packages. It is used by `functions/MvGLMgllvm.R` (via `R.utils::withTimeout()`), which is sourced by `false_positive_test.R`, `final_comparisons_simulations.R` and `six_panel_plot.R`. If it is missing, every gllvm result silently comes back as `NA`.
+Install the following R packages before running the scripts. Note that `R.utils` is not part of base R and is not installed as a dependency of the other packages. It is used by `functions/MvGLMgllvm.R` (via `R.utils::withTimeout()`), which is sourced by `false_positive_test.R`, `final_comparisons_simulations.R` and `six_panel_plot.R`. If it is missing, every gllvm result silently comes back as `NA`.  Similarly `pak` is used to install the mvobservr package.
 
 ```r
-install.packages(c("tidyverse", "mgcv", "glmmTMB", "gllvm", "lme4", "tweedie", "future", "furrr", "progressr", "vegan", "R.utils", "broom", "flextable", "officer", "ggbreak", "readxl"))
-install.packages("pak")
+install.packages(c("pak", "tidyverse", "mgcv", "glmmTMB", "gllvm", "lme4", "tweedie", "future", "furrr", "progressr", "vegan", "R.utils", "broom", "flextable", "officer", "ggbreak", "readxl"))
 pak::pak("noaa-afsc/mvobservr")
 ```
 
