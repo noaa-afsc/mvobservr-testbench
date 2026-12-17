@@ -7,7 +7,7 @@ source("functions/MvGLMglmm.R")
 library(gllvm)
 source("functions/MvGLMgllvm.R")
 library(vegan)
-library(mvobservr) # devtools::install_github("noaa-afsc/mvobservr")
+library(mvobservr) # pak::pak("noaa-afsc/mvobservr")
 
 
 # for reproducibility

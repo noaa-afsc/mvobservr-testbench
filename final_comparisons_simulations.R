@@ -7,7 +7,7 @@
 
 # Packages and Functions ----
 library(tidyverse)
-library(mvobservr)    # devtools::install_github("noaa-afsc/mvobservr")
+library(mvobservr)    # pak::pak("noaa-afsc/mvobservr")
 library(mgcv) #univariate glm
 library(glmmTMB) #MvGLM   
 library(lme4)

@@ -3,7 +3,7 @@ library(furrr)
 library(purrr)
 library(tidyr)
 library(ggplot2)
-library(mvobservr)    # devtools::install_github("noaa-afsc/mvobservr")
+library(mvobservr)    # pak::pak("noaa-afsc/mvobservr")
 library(tweedie)
 library(progressr)
 

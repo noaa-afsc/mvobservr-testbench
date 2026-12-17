@@ -76,7 +76,12 @@ The full analyses are computationally heavy. We ran them on Google Cloud Worksta
 
 ## Figure 2 and Table 1: false positive rate and run times
 
-Run `false_positive_test.R` for `set_number` 1 to 6 (500 trip-sets each, 3,000 in total), then run `false_positive_test_tables_figures.R`. The run time table assumes that sets 1 and 2 were run using multiple cores and sets 3 to 6 using a single core, as described in the manuscript. The script labels the cores that way from the file names, so the numbering of the sets matters. In the manuscript the Word table was reordered by hand after it was exported.
+Run `false_positive_test.R` for `set_number` 1 to 6 (500 trip-sets each, 3,000 in total), then run `false_positive_test_tables_figures.R`. `set_number` only changes the random seed and the output file names; it does not change how many cores are used. The glmmTMB and gllvm run times in Table 1 come from two configurations, and the run time script labels them from the file names (`alltests_falsepos_set_1.Rdata` and `_2` are "multi core", sets 3 to 6 are "single core"):
+
+- **Sets 1 and 2 (multi core):** trip-sets were fitted one at a time and TMB used its default multithreading within each model fit.
+- **Sets 3 to 6 (single core):** TMB was limited to one thread per fit (`TMB::openmp(n = 1)`), and trip-sets were spread across parallel workers (`future`/`furrr`, `multisession`) for the glmmTMB model with a latent variable and both gllvm models.
+
+The script as shipped is the sets 3 to 6 configuration. To reproduce sets 1 and 2, follow the two "Configuration switch" comments in `false_positive_test.R`: comment out the two `TMB::openmp` lines, and use `plan(sequential)` in place of `plan(multisession)`. The mvobservr permutation test uses multiple cores (`nCores = parallel::detectCores() - 2`) for every set. In the manuscript the Word table was reordered by hand after it was exported.
 
 ## Figure 3: six-panel sensitivity plot
 

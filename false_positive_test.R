@@ -19,6 +19,7 @@ source("functions/TripletAnalysis.R")
 source("functions/MvGLMglmm.R")
 source("functions/MvGLMgllvm.R")
 
+# Configuration switch (1 of 2): sets 3-6 (default) restrict TMB to one thread per fit. To reproduce sets 1-2 (multi-threaded TMB), comment out the two TMB::openmp lines below and see the second switch at "Setup parallel backend".
 # Restrict TMB to a single thread to prevent GCP CPU thrashing
 TMB::openmp(n = 1, DLL = "gllvm")
 TMB::openmp(n = 1, DLL = "glmmTMB")
@@ -176,6 +177,8 @@ res_tt <- list_rbind(res_tt, names_to = "set")
 res_glmm <- trip_sets_adj %>% map(MvGLMglmm, lv = 0, .progress = TRUE)
 res_glmm  <- list_rbind(res_glmm, names_to = "set")
 
+# Configuration switch (2 of 2): sets 3-6 (default) spread trip-sets across workers. To reproduce sets 1-2 (trip-sets fitted one at a time), comment out the plan(multisession) line below and use the plan(sequential) line instead.
+# plan(sequential)
 # Setup parallel backend (run this before your model blocks)
 n_cores <- availableCores() - 2 
 plan(multisession, workers = n_cores)
