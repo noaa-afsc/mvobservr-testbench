@@ -56,8 +56,8 @@ flowchart LR
   D[false_positive_test.R] --> E[(output_data: alltests_falsepos_set_*)] --> G[false_positive_test_tables_figures.R] --> F2[Figure 2 and Table 1]
   H[six_panel_plot.R] --> I[(output_data: param_plot_set*)] --> H
   H --> F3[Figure 3]
-  J[permutation_investigation.R] --> F4[Figure S2]
-  K[tweedie_glm_for_real_data.Rmd] --> F5[Figure S1]
+  K[tweedie_glm_for_real_data.Rmd] --> F4[Figure S1]
+  J[permutation_investigation.R] --> F5[Figure S2]
 ```
 
 All of the simulation and test scripts use the functions in `functions/`, and all of them need the `mvobservr` package.
