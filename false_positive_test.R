@@ -1,6 +1,5 @@
 # Packages and Functions ----
 library(tidyverse)
-library(gdrive)       # pak::pak("noaa-afsc/gdrive")
 library(mvobservr)    # pak::pak("noaa-afsc/mvobservr")
 library(mgcv)         # for gam
 library(glmmTMB)
@@ -11,28 +10,22 @@ library(future) #for parallel of gllvm and glmm
 library(furrr)  #as above
 library(progressr) #for custom progress bars
 
+
+source("functions/runTandFtests.R")
+source("functions/perm_fxn.R")
+source("functions/runGLM.R")
 source("functions/triplet_stats.R")
 source("functions/TripletAnalysis.R")
-source("functions/getDescriptiveStats.R")
-source("functions/runTandFtests.R")
-source("functions/runGLMM.R")
 source("functions/MvGLMglmm.R")
 source("functions/MvGLMgllvm.R")
-source("functions/assign_sig.R")
-source("functions/ObserverEffectStats.R")
-source("functions/perm_fxn.R")
 
+# Configuration switch (1 of 2): sets 3-6 (default) restrict TMB to one thread per fit. To reproduce sets 1-2 (multi-threaded TMB), comment out the two TMB::openmp lines below and see the second switch at "Setup parallel backend".
 # Restrict TMB to a single thread to prevent GCP CPU thrashing
 TMB::openmp(n = 1, DLL = "gllvm")
 TMB::openmp(n = 1, DLL = "glmmTMB")
 
 #' `===================================================================================================================`
 
-#' *Set whether to automatically upload to the Gdrive. Manually change to 'TRUE' when performing full runs!*
-set_skip_prompt <- T
-
-#' Set the destination folder for data outputs on the Google shared drive
-output_dribble <- gdrive_set_dribble(folder_id = "1Wh-ZQlJ3AIVaQZTWk4QNuyiMfoVECQgt")
 
 ## Test Parameters ----
 
@@ -56,7 +49,7 @@ fixed_total_biomass <- 1000000
 # Vessel needs to be defined for some of the analyses
 nvess <- 1
 # Set how many populations per scenario to generate
-n_samples_per_level <- 500                         #' *Increased from 100 to 500*
+n_samples_per_level <- 500                        #' *Increased from 100 to 500*
 # Set the number of trips 
 ntrips <- 500
 # Set scalar for Tweedie distributions
@@ -66,7 +59,7 @@ mu_scalar <- 100
 
 # Generate Trip Populations ============================================================================================
 
-set_number <- 3 # Set this
+set_number <- 1 # Set this (manuscript used 1 to 6, one run of the script for each)
 
 # Generate Trip Populations ============================================================================================
 seed_max <- set_number*3
@@ -169,7 +162,7 @@ res_permute <- list_rbind(res_p_list, names_to = "set")
 
 ## Univariate GLMM -----------------------------------------------------------------------------------------------------
 
-res_g <- map(trip_sets_adj, ~ suppressMessages(runGLMM(.x, "biomass_total")), .progress = TRUE)
+res_g <- map(trip_sets_adj, ~ suppressMessages(runGLM(.x, "biomass_total")), .progress = TRUE)
 res_g <- list_rbind(res_g, names_to = "set")
 
 gc(verbose = FALSE)
@@ -184,6 +177,8 @@ res_tt <- list_rbind(res_tt, names_to = "set")
 res_glmm <- trip_sets_adj %>% map(MvGLMglmm, lv = 0, .progress = TRUE)
 res_glmm  <- list_rbind(res_glmm, names_to = "set")
 
+# Configuration switch (2 of 2): sets 3-6 (default) spread trip-sets across workers. To reproduce sets 1-2 (trip-sets fitted one at a time), comment out the plan(multisession) line below and use the plan(sequential) line instead.
+# plan(sequential)
 # Setup parallel backend (run this before your model blocks)
 n_cores <- availableCores() - 2 
 plan(multisession, workers = n_cores)
@@ -273,8 +268,6 @@ allbutmv_name <- paste0("output_data/allbutmv_falsepos_set_", set_number, ".Rdat
 save(trip_sets, trip_sets_adj, res_g, res_p, res_permute, res_t, res_tt, res_glmm, res_gllvm,
      res_glmm_lv1, res_gllvm_lv1, file = allbutmv_name)
 
-# Upload to the Google Shared Drive
-gdrive_upload(allbutmv_name, output_dribble, skip_prompt = set_skip_prompt)
 
 ## MvGLM permutation ---------------------------------------------------------------------------------------------------------------
 # mvobservr
@@ -291,8 +284,7 @@ res_m <- imap(trip_sets_adj, ~{
   # 2. Run model and capture output
   capture.output(suppressMessages(
     out <- mvglm_obs(processed_df, block = NULL, add_var = NULL, 
-                     n_permutations = nperm, nCores = parallel::detectCores()-2, 
-                     tweedie_profile_plot = FALSE)
+                     n_permutations = nperm, nCores = parallel::detectCores()-2)
   ))
   
   elapsed_time <- as.numeric(difftime(Sys.time(), start_time, units = "secs"))
@@ -316,15 +308,10 @@ res_m %>%
 
 mvglm_name <- paste0("output_data/mvglmloop_falsepos_set_", set_number, ".Rdata")
 save(res_m, file = mvglm_name)
-gdrive_upload(mvglm_name, output_dribble, skip_prompt = set_skip_prompt)
+
 
 #'`====================================================================================================================`
 gc()
-# Save Batch Results ===================================================================================================
-# if(set_skip_prompt != F){
-# load(gdrive_download(mvglm_name, output_dribble))
-# load(gdrive_download(allbutmv_name, output_dribble))
-# }
 
 res_comb <- map(trip_sets_adj, ~{
   .x %>%
@@ -350,6 +337,6 @@ res_comb
 
 alltests_name <- paste0("output_data/alltests_falsepos_set_", set_number, ".Rdata")
 save(res_comb, n_samples_per_level, file = alltests_name)
-gdrive_upload(alltests_name, output_dribble, skip_prompt = set_skip_prompt)
+
 
 # go to false_positive_test_tables_figures.r

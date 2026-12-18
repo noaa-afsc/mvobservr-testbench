@@ -1,1 +1,1 @@
-# This is where outputs from final_comparisons.Rmd are saved.
+# This is where intermediate and final simulation outputs (.Rdata) from the scripts in this repository are saved (final_comparisons_simulations.R, false_positive_test.R, six_panel_plot.R, permutation_investigation.R, tweedie_glm_for_real_data.Rmd). Result files are not tracked by git.
